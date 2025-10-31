@@ -1,3 +1,4 @@
+import attendanceModel from "../models/attendanceModel.js"
 import meetingModel from "../models/meetingModel.js"
 import QRCode from "qrcode"
 
@@ -61,13 +62,26 @@ export const getMeetingById = async (req, res) => {
 export const verifyMeeting = async (req, res) => {
   try {
     const { meetingId } = req.body
+    const userId = req.user.id
     const meeting = await meetingModel.findById(meetingId)
     if (!meeting) return res.status(404).json({ message: "Invalid QR code" })
 
     if (new Date() > new Date(meeting.endTime)) {
       return res.status(400).json({ message: "meeting expired" })
     }
-    res.status(200).json({ message: "QR verified", meeting })
+    const existingAttendance = await attendanceModel.findOne({
+      meeting: meetingId,
+      user: userId,
+    })
+    if (existingAttendance) {
+      return res.status(400).json({ message: "Attendance already marked" })
+    }
+     const attendance = await attendanceModel.create({
+      meeting: meetingId,
+      user: userId,
+      status: "present",
+    })
+    res.status(200).json({ message: "QR verified", meeting ,attendance})
   } catch (error) {
     res.status(500).json({ message: error.message })
   }

@@ -4,6 +4,7 @@ import cors from "cors"
 import connectDB from "./config/db.js"
 import authRoutes from "./routes/authRoutes.js"
 import meetingRoute from "./routes/meetingRoutes.js"
+import attendanceRoutes from "./routes/attendanceRoutes.js"
 import cookieParser from "cookie-parser"
 
 
@@ -16,6 +17,7 @@ app.use(express.json())
 app.use(cookieParser())
 app.use("/api/auth", authRoutes)
 app.use("/api/meeting", meetingRoute)
+app.use("/api/attendance", attendanceRoutes)
 
 
 

@@ -12,10 +12,6 @@ const attendanceSchema = new mongoose.Schema(
       ref: "user",
       required: true,
     },
-    timestamp: {
-      type: Date,
-      default: Date.now,
-    },
     location: {
       lat: { type: Number },
       long: { type: Number },

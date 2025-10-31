@@ -4,7 +4,8 @@ import userModel from "../models/userModel.js"
 
 export const registerUser = async (req, res) => {
   try {
-    const { name, email, password, phone, dob, gender, profileImage, address, aboutUser, skills } = req.body
+    const { name, email, password, phone, dob, gender, address, aboutUser, skills } = req.body
+    const profileImage = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=random&color=fff`
 
     const existingUser = await userModel.findOne({ email })
     if (existingUser) {
